@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Choice Foods | Eco-Friendly Catering in Southern California</title>
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#faf7f0; --surface:#ffffff; --text:#1f2a20; --muted:#5a6a5c;
+  --green:#2f6b3f; --green-dark:#1f4a2b; --accent:#e9a03b; --line:#e3ddcd; --on-green:#ffffff;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121a14; --surface:#1b261d; --text:#eef2ea; --muted:#a9b8ab;
+    --green:#6fbf84; --green-dark:#3f8a56; --accent:#f0b255; --line:#2c3a2f; --on-green:#0f1a12;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121a14; --surface:#1b261d; --text:#eef2ea; --muted:#a9b8ab;
+  --green:#6fbf84; --green-dark:#3f8a56; --accent:#f0b255; --line:#2c3a2f; --on-green:#0f1a12;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Georgia,"Times New Roman",serif;line-height:1.6}
+h1,h2,h3,.btn,nav a,.tag{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 22px}
+header{padding:20px 0}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-weight:800;font-size:1.15rem;color:var(--green)}
+nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:.95rem;margin-left:18px}
+nav a:hover{color:var(--green)}
+.hero{padding:56px 0 64px;text-align:center}
+.tag{display:inline-block;background:var(--surface);border:1px solid var(--line);color:var(--green);font-weight:700;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;padding:6px 14px;border-radius:999px}
+h1{font-size:clamp(2.2rem,6vw,3.6rem);line-height:1.1;margin:18px 0 14px;letter-spacing:-.02em}
+.lead{font-size:1.2rem;color:var(--muted);max-width:620px;margin:0 auto 28px}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;padding:14px 26px;border-radius:12px;font-weight:700;text-decoration:none;font-size:1rem}
+.btn.primary{background:var(--green);color:var(--on-green)}
+.btn.primary:hover{background:var(--green-dark)}
+.btn.ghost{border:2px solid var(--green);color:var(--green)}
+.price{margin-top:30px;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--muted)}
+.price strong{display:block;font-size:2.4rem;color:var(--accent);line-height:1.1}
+section{padding:56px 0}
+h2{font-size:1.8rem;margin:0 0 8px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px}
+.card h3{margin:0 0 6px;font-size:1.1rem;color:var(--green)}
+.card p{margin:0;color:var(--muted)}
+.card .ic{font-size:1.8rem;margin-bottom:8px}
+.order{background:var(--green);color:var(--on-green);border-radius:20px;padding:44px 24px;text-align:center}
+.order h2{color:var(--on-green)}
+.order p{margin:0 0 22px;opacity:.92}
+.order .btn{background:var(--on-green);color:var(--green-dark)}
+.order .btn.alt{background:transparent;color:var(--on-green);border:2px solid var(--on-green)}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.plan{display:block;text-decoration:none;color:var(--text);background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:26px;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;transition:border-color .15s,transform .15s}
+.plan:hover{border-color:var(--green);transform:translateY(-2px)}
+.plan h3{margin:0 0 4px;font-size:1.2rem;color:var(--green)}
+.plan .from{color:var(--muted);font-size:.9rem;margin:0}
+.plan .amt{font-size:2rem;font-weight:800;margin:2px 0 8px}
+.save{display:inline-block;background:var(--accent);color:#1f2a20;font-weight:700;font-size:.8rem;padding:4px 10px;border-radius:999px}
+.plan .more{display:block;margin-top:14px;color:var(--green);font-weight:700;font-size:.95rem}
+.tier{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:32px 26px;margin-bottom:24px}
+.tier h2{color:var(--green)}
+.tier .blurb{color:var(--muted);margin:0 0 14px}
+.tier .rate{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-weight:700;font-size:1.05rem;margin:0 0 14px}
+.tier ul{margin:0 0 20px;padding-left:20px}
+.tier li{margin-bottom:8px}
+.tier li strong{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:.95rem}
+.tier h3.mh{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:1.05rem;margin:18px 0 10px}
+.tier ul.menu{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:10px}
+.tier ul.menu li{display:flex;align-items:center;gap:14px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0}
+.sym{font-size:1.7rem;line-height:1;flex:none;width:2.2rem;text-align:center}
+.menu .cat{display:block;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-weight:700;font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;color:var(--green)}
+.fm-tier{margin-bottom:34px}
+.fm-tier>h3{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:1.3rem;color:var(--green);margin:0 0 4px;padding-bottom:8px;border-bottom:2px solid var(--green)}
+.fm-tier .fm-sub{color:var(--muted);font-size:.95rem;margin:8px 0 14px}
+.fm-cat{margin:0 0 14px}
+.fm-cat h4{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:.95rem;margin:0 0 6px;display:flex;align-items:center;gap:8px}
+.fm-cat h4 span{font-size:1.4rem}
+.fm-cat ul{margin:0;padding-left:44px}
+.fm-cat li{margin-bottom:4px}
+.fm-back{text-align:center;margin-top:10px}
+.inc{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);border:1px dashed var(--green);border-radius:12px;padding:12px 16px;margin:0 0 14px}
+.inc strong{display:block;margin-bottom:6px}
+.inc a{display:inline-block;margin:2px 14px 2px 0;color:var(--green);font-weight:700;text-decoration:none}
+.inc a:hover{text-decoration:underline}
+[hidden]{display:none!important}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 22px}
+.tabs button{font:700 1rem -apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding:12px 20px;border-radius:12px;border:2px solid var(--green);background:transparent;color:var(--green);cursor:pointer}
+.tabs button.on{background:var(--green);color:var(--on-green)}
+.cart-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:22px;align-items:start}
+@media(max-width:760px){.cart-grid{grid-template-columns:1fr}}
+.mt{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:16px 0 8px}
+.row{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.row .nm{flex:1;font-size:.95rem;line-height:1.35}
+.row .sym{font-size:1.5rem}
+.qty{display:flex;align-items:center;gap:6px;flex:none}
+.qty button{width:34px;height:34px;border-radius:50%;border:1px solid var(--green);background:transparent;color:var(--green);font-size:1.2rem;cursor:pointer}
+.qty input,.summary input,.form input,.form textarea{padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font:inherit;font-size:1rem}
+.qty input{width:56px;text-align:center}
+.summary{position:sticky;top:12px;background:var(--surface);border:2px solid var(--green);border-radius:16px;padding:20px;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.summary h3{margin:0 0 10px;color:var(--green)}
+.summary label{display:block;font-size:.9rem;margin:8px 0}
+.summary label input[type=number]{width:70px;margin-left:6px}
+.ln{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.ln.big{font-size:1.2rem;border:0;padding-top:12px;color:var(--green)}
+.empty{color:var(--muted);font-size:.9rem;margin:0}
+.note{font-size:.85rem;border-radius:10px;padding:10px 12px;margin:12px 0;background:var(--bg);border:1px solid var(--accent)}
+.summary .btn{width:100%;border:0;cursor:pointer;text-align:center}
+.summary .btn:disabled{opacity:.45;cursor:not-allowed}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:50;display:flex;align-items:center;justify-content:center;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px))}
+.mbox{background:var(--bg);color:var(--text);border-radius:18px;max-width:560px;width:100%;max-height:100%;overflow:auto;padding:26px;position:relative;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.mbox h2{margin:0 0 12px;color:var(--green)}
+.mbox .x{position:absolute;top:10px;right:14px;border:0;background:none;color:var(--text);font-size:1.8rem;cursor:pointer}
+.form{display:grid;gap:8px;margin:16px 0}
+.form textarea{min-height:80px}
+.fine{font-size:.8rem;color:var(--muted);margin:12px 0 0}
+.summary input[type=text],.summary select{width:100%;padding:8px;margin:0 0 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font:inherit;font-size:1rem}
+body{overflow-x:hidden}
+.hero{position:relative;z-index:0;text-align:left;padding:76px 22px 72px;margin-top:8px;color:var(--on-green)}
+.hero::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);background:linear-gradient(135deg,var(--green-dark),var(--green));z-index:-1}
+.hero .tag{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:var(--on-green)}
+.hero h1{font-size:clamp(2.5rem,6.5vw,4.2rem);max-width:760px;margin:22px 0 16px;color:var(--on-green)}
+.hero .lead{color:var(--on-green);opacity:.92;margin:0 0 32px;max-width:600px}
+.hero .btns{justify-content:flex-start}
+.hero .btn.primary{background:var(--on-green);color:var(--green-dark)}
+.hero .btn.primary:hover{opacity:.9}
+.hero .btn.ghost{border-color:var(--on-green);color:var(--on-green)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;margin-top:48px;max-width:680px;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.stat{border-top:2px solid var(--accent);padding-top:10px}
+.stat b{display:block;font-size:1.5rem;color:var(--on-green)}
+.stat span{font-size:.85rem;opacity:.88}
+.pricebadge{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px 16px;margin-top:38px;background:var(--accent);color:#1f2a20;border-radius:18px;padding:14px 24px;box-shadow:0 8px 24px rgba(0,0,0,.25);font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.pricebadge span{font-weight:700;font-size:1rem}
+.pricebadge strong{font-size:clamp(2.2rem,7vw,3rem);line-height:1;letter-spacing:-.02em}
+.pricebadge a{color:#1f2a20;font-weight:700;text-decoration:underline}
+.pricebadge+.stats{margin-top:30px}
+.slides{position:absolute;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);z-index:-1;overflow:hidden}
+.slide{position:absolute;inset:0;opacity:0;display:flex;align-items:center;justify-content:flex-end;animation:rot 25s infinite}
+.slide:nth-child(2){animation-delay:5s}.slide:nth-child(3){animation-delay:10s}.slide:nth-child(4){animation-delay:15s}.slide:nth-child(5){animation-delay:20s}
+.s1{background:linear-gradient(135deg,#8a3b5a,#4d1f35)}
+.s2{background:linear-gradient(135deg,#2f6b3f,#17381f)}
+.s3{background:linear-gradient(135deg,#a1621f,#5c3610)}
+.s4{background:linear-gradient(135deg,#1f6b7a,#0f3944)}
+.s5{background:linear-gradient(135deg,#4f6b2a,#27380f)}
+.slide span{font-size:clamp(4rem,12vw,9rem);letter-spacing:.1em;margin-right:max(22px,calc(50vw - 480px));filter:drop-shadow(0 8px 20px rgba(0,0,0,.35))}
+.slide em{position:absolute;bottom:18px;right:max(22px,calc(50vw - 480px));font:normal 600 .85rem -apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#fff;background:rgba(0,0,0,.35);padding:6px 14px;border-radius:999px}
+@keyframes rot{0%,18%{opacity:1}24%,96%{opacity:0}100%{opacity:1}}
+@media(max-width:760px){.slide span{opacity:.22}.slide em{display:none}}
+@media(prefers-reduced-motion:reduce){.slide{animation:none}.slide:first-child{opacity:1}}
+.hero,.hero h1,.hero .lead,.hero .stat b,.hero .tag{color:#fff}
+.hero .btn.primary{background:#fff;color:#1f2a20}
+.hero .btn.ghost{border-color:#fff;color:#fff}
+.hero{padding-top:200px}
+.slide{flex-direction:column;align-items:center;justify-content:flex-start;padding-top:30px;gap:8px}
+.slide span{margin:0;font-size:clamp(3rem,9vw,5.5rem);opacity:1}
+.slide em{position:static;display:inline-block}
+@media(max-width:760px){.hero{padding-top:170px}.slide span{opacity:1}.slide em{display:inline-block}}
+.about{display:grid;grid-template-columns:1.3fr 1fr;gap:32px;align-items:center}
+@media(max-width:760px){.about{grid-template-columns:1fr}}
+.about p{margin:0 0 14px;color:var(--muted);font-size:1.05rem}
+.about .eyebrow{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-weight:700;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin:0 0 6px}
+.about-facts{display:grid;gap:12px}
+.fact{display:flex;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:14px 16px;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.fact .ic{font-size:1.8rem}
+.fact b{display:block}
+.fact span{color:var(--muted);font-size:.9rem}
+footer{padding:36px 0 44px;text-align:center;color:var(--muted);font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:.9rem}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="logo">🌿 Choice Foods</div>
+    <nav><a href="#plans">Plans</a><a href="#why">Why us</a><a href="#about">About</a><a href="#order">Order</a></nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div class="slides" aria-hidden="true">
+      <div class="slide s1"><span>🍰🍮🍡</span><em>Artisanal sweets</em></div>
+      <div class="slide s2"><span>🍚🍱🥣</span><em>Rice &amp; grain bowls</em></div>
+      <div class="slide s3"><span>🥟🥧🧆</span><em>Savory bites &amp; hand pies</em></div>
+      <div class="slide s4"><span>🍤🦐🐟</span><em>Seafood bowls &amp; skewers</em></div>
+      <div class="slide s5"><span>🌯🍢🍜</span><em>Wraps, skewers &amp; noodles</em></div>
+    </div>
+    <span class="tag">Catering Services · Southern California</span>
+    <h1>A bountiful spread for any event.</h1>
+    <p class="lead">Order a wide variety of foods catered to the event of your choice. Our menu is extensive, so there’s something for every guest.</p>
+    <div class="btns">
+      <a class="btn primary" href="#cart">Build Your Order</a>
+      <a class="btn ghost" href="tel:+15622407261">Call 562-240-7261</a>
+    </div>
+    <div class="pricebadge"><span>Prices as low as</span><strong>$69.99</strong><a href="#plans">See plans →</a></div>
+    <div class="stats"><div class="stat"><b>3 Plans</b><span>From 25 to 100+ servings</span></div><div class="stat"><b>🌱 Eco</b><span>Green-minded packaging</span></div><div class="stat"><b>SoCal</b><span>Local and proud</span></div></div>
+  </div>
+
+  <section id="plans">
+    <div class="wrap">
+      <h2>Choose Your Plan</h2>
+      <p class="sub">Pick the size that fits your event. Tap a plan for details.</p>
+      <div class="plans">
+        <a class="plan" href="#tier-1"><h3>Tier 1</h3><p class="from">Starting at</p><div class="amt">$69.99</div><p class="from">Drop-off &amp; office lunch</p><span class="more">See details →</span></a>
+        <a class="plan" href="#tier-2"><h3>Tier 2</h3><p class="from">Starting at</p><div class="amt">$129.99</div><span class="save">Save 13%</span><span class="more">See details →</span></a>
+        <a class="plan" href="#tier-3"><h3>Business Tier</h3><p class="from">Starting at</p><div class="amt">$499.99</div><span class="save">Save 20%</span><span class="more">See details →</span></a>
+      </div>
+      <div style="text-align:center;margin-top:24px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn primary" href="#cart">🛒 Build Your Order</a><a class="btn ghost" href="#all-tiers">📋 See all Tiers</a></div>
+    </div>
+  </section>
+
+  <section id="why">
+    <div class="wrap">
+      <h2>Why Choice Foods</h2>
+      <p class="sub">Local, flexible, and mindful of the planet.</p>
+      <div class="grid">
+        <div class="card"><div class="ic">🍽️</div><h3>Extensive Variety</h3><p>A big selection to choose from, so you can build the menu that fits your guests and your occasion.</p></div>
+        <div class="card"><div class="ic">🎉</div><h3>Any Event</h3><p>Birthdays, office lunches, family gatherings, celebrations. We cater the event of your choosing.</p></div>
+        <div class="card"><div class="ic">🌱</div><h3>Eco &amp; Green Minded</h3><p>We care about sustainability and run our business with the environment in mind.</p></div>
+        <div class="card"><div class="ic">☀️</div><h3>Proudly SoCal</h3><p>Started in Southern California and serving Southern California.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about">
+      <div>
+        <p class="eyebrow">About Us</p>
+        <h2>Rooted in Southern California</h2>
+        <p>Choice Foods started right here in SoCal, and it’s where we still serve. We believe great catering should be easy for the host, enjoyable for every guest, and kind to the planet.</p>
+        <p>From office lunches to large celebrations, we bring an extensive variety of food to the event of your choosing, so there’s something for everyone at the table. Our orders are packed in eco-friendly catering trays, and we plan every delivery with care.</p>
+        <p>We’re proud to be a local business serving our neighbors across Southern California. Tell us about your event and we’ll help you build the menu.</p>
+      </div>
+      <div class="about-facts">
+        <div class="fact"><span class="ic">📍</span><div><b>Started in SoCal</b><span>Local roots, local pride</span></div></div>
+        <div class="fact"><span class="ic">🚚</span><div><b>Serving SoCal</b><span>Delivered to your event</span></div></div>
+        <div class="fact"><span class="ic">🌱</span><div><b>Eco &amp; green oriented</b><span>Sustainability in how we pack and serve</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="details" style="padding-bottom:8px">
+    <div class="wrap">
+      <div class="tier" id="tier-1">
+        <h2>Tier 1: Starting at $69.99</h2>
+        <p class="blurb">Choose from our Tier 1 lists of foods and customize it to fit your needs.</p>
+        <p class="rate">Drop-Off &amp; Office Lunch (25–49 Servings) · $5.40 / person <span class="save">Save 10%</span></p>
+        <ul>
+          <li><strong>Minimum order:</strong> 25 units</li>
+          <li><strong>Packaging:</strong> Packed in bulk eco-friendly catering trays with labels</li>
+          <li><strong>Flat drop-off delivery:</strong> $35 per order (local zone; includes hot-holding insulated bags)</li>
+          
+          <li><strong>Booking terms:</strong> 50% deposit to lock date; balance due 48 hours before delivery</li>
+        </ul>
+        <h3 class="mh">Available Items</h3>
+        <ul class="menu">
+          <li><span class="sym">🍰</span><span><span class="cat">Sweet Treats</span>Brown Butter Matcha or Black Sesame Mochi Blondie Square</span></li>
+          <li><span class="sym">🍰</span><span><span class="cat">Sweet Treats</span>Chilled Coconut Mango or Matcha Chia Pudding Cup (8 oz)</span></li>
+          <li><span class="sym">🍜</span><span><span class="cat">Noodles &amp; Sides</span>Sesame Garlic Glass Noodle Salad Cup (12 oz)</span></li>
+          <li><span class="sym">🍚</span><span><span class="cat">Rice Bowls</span>Crispy Garlic Tofu &amp; Ginger Rice Bowl (12 oz)</span></li>
+          <li><span class="sym">🥟</span><span><span class="cat">Savory</span>Flaky Curry Chicken &amp; Potato Empanada / Puff</span></li>
+          <li><span class="sym">🥟</span><span><span class="cat">Savory</span>Steamed Bao Buns, 4 Varieties</span></li>
+          <li><span class="sym">🌯</span><span><span class="cat">Wraps &amp; Rolls</span>Teriyaki Chicken &amp; Cabbage Crunch Lettuce/Tortilla Wrap</span></li>
+          <li><span class="sym">🍢</span><span><span class="cat">Skewers &amp; Bites</span>Honey Soy Glazed Chicken &amp; Scallion Skewer Pair (2 pcs)</span></li>
+        </ul>
+        <a class="btn primary" href="mailto:bao.bay@outlook.com?subject=Tier%201%20Catering%20Order">Order Tier 1</a>
+      </div>
+
+      <div class="tier" id="tier-2">
+        <h2>Tier 2: Starting at $129.99</h2>
+        <p class="blurb">Choose from our premium selection of foods and make it yours!</p>
+        <p class="rate">Large Event &amp; Corporate Catering (50–99 Servings) · $5.22 / person <span class="save">Save 13%</span></p>
+        <ul>
+          <li><strong>Minimum order:</strong> 50 units ($261 food subtotal)</li>
+          <li><strong>Packaging &amp; setup:</strong> Bulk catering trays + hot-holding setup on arrival</li>
+          <li><strong>Flat delivery &amp; setup fee:</strong> $50 per order (local zone)</li>
+          <li><strong>Optional add-ons:</strong> Utensil, napkin &amp; sauce bundle (+$1.25/person); extra hot-holding rack (+$15)</li>
+          <li><strong>Booking terms:</strong> 50% non-refundable deposit to lock date; final headcount &amp; balance due 72 hours prior</li>
+        </ul>
+        <div class="inc"><strong>✅ Includes any Previous Tier</strong><a href="#tier-1">🔗 View Tier 1 items</a></div>
+        <h3 class="mh">Available Items</h3>
+        <ul class="menu">
+          <li><span class="sym">🍢</span><span><span class="cat">Skewers &amp; Bites</span>Chimichurri Flank Steak or Soy-Ginger Chicken Skewer Pair (2 pcs)</span></li>
+          <li><span class="sym">🍱</span><span><span class="cat">Grain &amp; Rice Bowls</span>Miso Glazed Salmon or Crispy Tofu Wild Rice Bowl (12 oz)</span></li>
+          <li><span class="sym">🌯</span><span><span class="cat">Wraps &amp; Rolls</span>Lemon Herb Chicken &amp; Avocado Crunch Lavash Wrap</span></li>
+          <li><span class="sym">🥧</span><span><span class="cat">Savory Hand Pies</span>Roasted Poblano, Carnitas &amp; Cotija Flaky Puff</span></li>
+          <li><span class="sym">🧆</span><span><span class="cat">Savory Bites</span>Truffle Mushroom &amp; Gruyere Arancini Trio with Herb Aioli</span></li>
+          <li><span class="sym">🍜</span><span><span class="cat">Noodles &amp; Sides</span>Chili Crisp Soba &amp; Edamame Sesame Noodle Cup (12 oz)</span></li>
+          <li><span class="sym">🍮</span><span><span class="cat">Artisanal Sweets</span>Yuzu Citrus &amp; Coconut Chia Parfait Cup (8 oz)</span></li>
+          <li><span class="sym">🍮</span><span><span class="cat">Artisanal Sweets</span>Brown Butter Pistachio &amp; White Chocolate Mochi Square</span></li>
+        </ul>
+        <a class="btn primary" href="mailto:bao.bay@outlook.com?subject=Tier%202%20Catering%20Order">Order Tier 2</a>
+      </div>
+
+      <div class="tier" id="tier-3">
+        <h2>Business Tier: Starting at $499.99</h2>
+        <p class="blurb">Custom menu specified to your liking.</p>
+        <p class="rate">Full-Service &amp; High-Volume Events (100+ Servings) · $4.95 / person <span class="save">Save 20%</span></p>
+        <ul>
+          <li><strong>Minimum order:</strong> 100 units ($495 food subtotal)</li>
+          <li><strong>Presentation &amp; equipment:</strong> Full buffet layout, serving utensils, labels &amp; hot-holding equipment</li>
+          <li><strong>Flat equipment &amp; delivery fee:</strong> $65 per order (local zone; equipment pickup included or scheduled)</li>
+          <li><strong>Optional staffed service:</strong> +$40/hr per attendant (2-hour minimum) for replenishment and breakdown</li>
+          <li><strong>Booking terms:</strong> 50% non-refundable deposit to lock date; final headcount &amp; balance due 72 hours prior</li>
+        </ul>
+        <div class="inc"><strong>✅ Includes any Previous Tier</strong><a href="#tier-1">🔗 View Tier 1 items</a><a href="#tier-2">🔗 View Tier 2 items</a></div>
+        <h3 class="mh">Available Items</h3>
+        <ul class="menu">
+          <li><span class="sym">🍮</span><span><span class="cat">Artisanal Sweets</span>Passionfruit &amp; Vanilla Bean Panna Cotta Cup (6 oz)</span></li>
+          <li><span class="sym">🍮</span><span><span class="cat">Artisanal Sweets</span>Burnt Basque Cheesecake or Cardamom Pistachio Square</span></li>
+          <li><span class="sym">🥣</span><span><span class="cat">Savory Bowls</span>Wild Mushroom &amp; Parmesan Risotto Cup (10 oz)</span></li>
+          <li><span class="sym">🧆</span><span><span class="cat">Savory Bites</span>Whipped Ricotta, Fig &amp; Balsamic Glaze Tartlet Trio</span></li>
+          <li><span class="sym">🐟</span><span><span class="cat">Seafood Bites</span>Smoked Salmon, Dill Cream &amp; Capers Crispy Bite Trio</span></li>
+          <li><span class="sym">🍤</span><span><span class="cat">Seafood Bowls</span>Garlic Butter Shrimp &amp; Jasmine Rice Bowl (12 oz)</span></li>
+          <li><span class="sym">🦐</span><span><span class="cat">Seafood Skewers</span>Lemon Herb Glazed Prawn &amp; Scallion Skewer Pair (2 pcs)</span></li>
+        </ul>
+        <a class="btn primary" href="mailto:bao.bay@outlook.com?subject=Business%20Tier%20Catering%20Order">Order Business Tier</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="all-tiers">
+    <div class="wrap">
+      <h2>📋 All Tiers: Full Menu</h2>
+      
+
+      <div class="fm-tier">
+        <h3>Tier 1</h3>
+        <div class="fm-cat"><h4><span>🍰</span>Sweet Treats</h4><ul><li>Brown Butter Matcha or Black Sesame Mochi Blondie Square</li><li>Chilled Coconut Mango or Matcha Chia Pudding Cup (8 oz)</li></ul></div>
+        <div class="fm-cat"><h4><span>🍜</span>Noodles &amp; Sides</h4><ul><li>Sesame Garlic Glass Noodle Salad Cup (12 oz)</li></ul></div>
+        <div class="fm-cat"><h4><span>🍚</span>Rice Bowls</h4><ul><li>Crispy Garlic Tofu &amp; Ginger Rice Bowl (12 oz)</li></ul></div>
+        <div class="fm-cat"><h4><span>🥟</span>Savory</h4><ul><li>Flaky Curry Chicken &amp; Potato Empanada / Puff</li><li>Steamed Bao Buns, 4 Varieties</li></ul></div>
+        <div class="fm-cat"><h4><span>🌯</span>Wraps &amp; Rolls</h4><ul><li>Teriyaki Chicken &amp; Cabbage Crunch Lettuce/Tortilla Wrap</li></ul></div>
+        <div class="fm-cat"><h4><span>🍢</span>Skewers &amp; Bites</h4><ul><li>Honey Soy Glazed Chicken &amp; Scallion Skewer Pair (2 pcs)</li></ul></div>
+        <a href="#tier-1" class="btn ghost">Tier 1 details</a>
+      </div>
+
+      <div class="fm-tier">
+        <h3>Tier 2</h3>
+        <div class="fm-cat"><h4><span>🍢</span>Skewers &amp; Bites</h4><ul><li>Chimichurri Flank Steak or Soy-Ginger Chicken Skewer Pair (2 pcs)</li></ul></div>
+        <div class="fm-cat"><h4><span>🍱</span>Grain &amp; Rice Bowls</h4><ul><li>Miso Glazed Salmon or Crispy Tofu Wild Rice Bowl (12 oz)</li></ul></div>
+        <div class="fm-cat"><h4><span>🌯</span>Wraps &amp; Rolls</h4><ul><li>Lemon Herb Chicken &amp; Avocado Crunch Lavash Wrap</li></ul></div>
+        <div class="fm-cat"><h4><span>🥧</span>Savory Hand Pies</h4><ul><li>Roasted Poblano, Carnitas &amp; Cotija Flaky Puff</li></ul></div>
+        <div class="fm-cat"><h4><span>🧆</span>Savory Bites</h4><ul><li>Truffle Mushroom &amp; Gruyere Arancini Trio with Herb Aioli</li></ul></div>
+        <div class="fm-cat"><h4><span>🍜</span>Noodles &amp; Sides</h4><ul><li>Chili Crisp Soba &amp; Edamame Sesame Noodle Cup (12 oz)</li></ul></div>
+        <div class="fm-cat"><h4><span>🍮</span>Artisanal Sweets</h4><ul><li>Yuzu Citrus &amp; Coconut Chia Parfait Cup (8 oz)</li><li>Brown Butter Pistachio &amp; White Chocolate Mochi Square</li></ul></div>
+        <a href="#tier-2" class="btn ghost">Tier 2 details</a>
+      </div>
+
+      <div class="fm-tier">
+        <h3>Business Tier</h3>
+        <div class="fm-cat"><h4><span>🍮</span>Artisanal Sweets</h4><ul><li>Passionfruit &amp; Vanilla Bean Panna Cotta Cup (6 oz)</li><li>Burnt Basque Cheesecake or Cardamom Pistachio Square</li></ul></div>
+        <div class="fm-cat"><h4><span>🥣</span>Savory Bowls</h4><ul><li>Wild Mushroom &amp; Parmesan Risotto Cup (10 oz)</li></ul></div>
+        <div class="fm-cat"><h4><span>🧆</span>Savory Bites</h4><ul><li>Whipped Ricotta, Fig &amp; Balsamic Glaze Tartlet Trio</li></ul></div>
+        <div class="fm-cat"><h4><span>🐟</span>Seafood Bites</h4><ul><li>Smoked Salmon, Dill Cream &amp; Capers Crispy Bite Trio</li></ul></div>
+        <div class="fm-cat"><h4><span>🍤</span>Seafood Bowls</h4><ul><li>Garlic Butter Shrimp &amp; Jasmine Rice Bowl (12 oz)</li></ul></div>
+        <div class="fm-cat"><h4><span>🦐</span>Seafood Skewers</h4><ul><li>Lemon Herb Glazed Prawn &amp; Scallion Skewer Pair (2 pcs)</li></ul></div>
+        <a href="#tier-3" class="btn ghost">Business Tier details</a>
+      </div>
+
+      <div class="fm-back"><a class="btn primary" href="#plans">Back to Plans</a></div>
+    </div>
+  </section>
+
+  <section id="cart">
+    <div class="wrap">
+      <h2>🛒 Build Your Order</h2>
+      <p class="sub">Pick a tier, add items, and see your estimated total. Nothing is charged here. You’ll send us your order request to confirm.</p>
+      <div class="tabs" id="tierPick"><button data-t="1" class="on">Tier 1</button><button data-t="2">Tier 2</button><button data-t="3">Business Tier</button></div>
+      <div class="cart-grid">
+        <div id="menuList"></div>
+        <aside class="summary">
+          <h3>Your Estimate</h3>
+          <div class="note"><b>Order rules:</b> Minimum 25 units of each item you choose (items can’t be interchanged). Delivery cost is based on your address.</div>
+          <div id="lines"></div>
+          <div class="mt">Delivery address</div>
+          <input type="text" id="addr" placeholder="Street address" autocomplete="street-address">
+          <select id="city" aria-label="City"><option value="">Select your city…</option></select>
+          <label id="milesBox" hidden>Estimated one-way miles <input type="number" id="milesIn" min="0" step="0.1" value="0"></label>
+          <div id="milesOut" class="empty"></div>
+          <div id="addons">
+            <div class="mt">Optional add-ons</div>
+            <div id="utenBox"><label><input type="checkbox" id="uten"> Utensil &amp; napkin bundle (+$0.50/person)</label></div>
+            <label id="rackBox" hidden><input type="checkbox" id="rack"> Extra hot-holding rack (+$15)</label>
+            <div id="staffBox" hidden><label>Attendants <input type="number" id="att" min="0" value="0"></label><label>Hours (2-hr minimum) <input type="number" id="hrs" min="2" value="2"></label><p class="empty">Staffed service is +$40/hr per attendant.</p></div>
+          </div>
+          <div id="totals"></div>
+          <div id="warn"></div>
+          <button class="btn primary" id="review" disabled>Review Estimated Checkout</button>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <div class="modal" id="modal" hidden>
+    <div class="mbox" role="dialog" aria-label="Estimated checkout">
+      <button class="x" id="mx" aria-label="Close">×</button>
+      <h2>Estimated Checkout</h2>
+      <div id="mbody"></div>
+      <div class="form">
+        <input id="cn" placeholder="Your name" autocomplete="name">
+        <input id="cp" placeholder="Phone" type="tel" autocomplete="tel">
+        <input id="ce" placeholder="Email" type="email" autocomplete="email">
+        <input id="cd" type="date" aria-label="Event date">
+        <textarea id="cnote" placeholder="Event details, delivery address, dietary needs, and your choice for any “or” items"></textarea>
+      </div>
+      <a class="btn primary" id="send" href="#" style="display:block;text-align:center">Send Order Request</a>
+      <p class="fine">This is an estimate only. Sales tax is estimated, and Choice Foods will confirm your final total, date, and delivery details before you pay a deposit.</p>
+    </div>
+  </div>
+
+  <section id="order">
+    <div class="wrap">
+      <div class="order">
+        <h2>Ready to order?</h2>
+        <p>Tell us about your event and we’ll take it from there.</p>
+        <div class="btns">
+          <a class="btn" href="mailto:bao.bay@outlook.com?subject=Catering%20Order%20Inquiry">Email bao.bay@outlook.com</a>
+          <a class="btn alt" href="tel:+15622407261">Call 562-240-7261</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© Choice Foods · Catering Services · Southern California</div>
+</footer>
+<script>
+(function(){
+var R={1:5.4,2:5.22,3:4.95},MIN={1:25,2:50,3:100},FEE={1:35,2:50,3:65},NM={1:'Tier 1',2:'Tier 2',3:'Business Tier'},
+FL={1:'Flat drop-off delivery',2:'Delivery & setup fee',3:'Equipment & delivery fee'},
+DUE={1:'48 hours before delivery',2:'72 hours prior (with final headcount)',3:'72 hours prior (with final headcount)'},
+DEP={1:'50% deposit to lock date',2:'50% non-refundable deposit to lock date',3:'50% non-refundable deposit to lock date'};
+var M=[
+[1,'🍰','Sweet Treats','Brown Butter Matcha or Black Sesame Mochi Blondie Square'],
+[1,'🍰','Sweet Treats','Chilled Coconut Mango or Matcha Chia Pudding Cup (8 oz)'],
+[1,'🍜','Noodles & Sides','Sesame Garlic Glass Noodle Salad Cup (12 oz)'],
+[1,'🍚','Rice Bowls','Crispy Garlic Tofu & Ginger Rice Bowl (12 oz)'],
+[1,'🥟','Savory','Flaky Curry Chicken & Potato Empanada / Puff'],
+[1,'🥟','Savory','Steamed Bao Buns, 4 Varieties'],
+[1,'🌯','Wraps & Rolls','Teriyaki Chicken & Cabbage Crunch Lettuce/Tortilla Wrap'],
+[1,'🍢','Skewers & Bites','Honey Soy Glazed Chicken & Scallion Skewer Pair (2 pcs)'],
+[2,'🍢','Skewers & Bites','Chimichurri Flank Steak or Soy-Ginger Chicken Skewer Pair (2 pcs)'],
+[2,'🍱','Grain & Rice Bowls','Miso Glazed Salmon or Crispy Tofu Wild Rice Bowl (12 oz)'],
+[2,'🌯','Wraps & Rolls','Lemon Herb Chicken & Avocado Crunch Lavash Wrap'],
+[2,'🥧','Savory Hand Pies','Roasted Poblano, Carnitas & Cotija Flaky Puff'],
+[2,'🧆','Savory Bites','Truffle Mushroom & Gruyere Arancini Trio with Herb Aioli'],
+[2,'🍜','Noodles & Sides','Chili Crisp Soba & Edamame Sesame Noodle Cup (12 oz)'],
+[2,'🍮','Artisanal Sweets','Yuzu Citrus & Coconut Chia Parfait Cup (8 oz)'],
+[2,'🍮','Artisanal Sweets','Brown Butter Pistachio & White Chocolate Mochi Square'],
+[3,'🍮','Artisanal Sweets','Passionfruit & Vanilla Bean Panna Cotta Cup (6 oz)'],
+[3,'🍮','Artisanal Sweets','Burnt Basque Cheesecake or Cardamom Pistachio Square'],
+[3,'🥣','Savory Bowls','Wild Mushroom & Parmesan Risotto Cup (10 oz)'],
+[3,'🧆','Savory Bites','Whipped Ricotta, Fig & Balsamic Glaze Tartlet Trio'],
+[3,'🐟','Seafood Bites','Smoked Salmon, Dill Cream & Capers Crispy Bite Trio'],
+[3,'🍤','Seafood Bowls','Garlic Butter Shrimp & Jasmine Rice Bowl (12 oz)'],
+[3,'🦐','Seafood Skewers','Lemon Herb Glazed Prawn & Scallion Skewer Pair (2 pcs)']
+];
+var tier=1,q={},touched=false,last=null;
+function $(i){return document.getElementById(i)}
+function f(n){return '$'+n.toFixed(2)}
+function units(){var u=0;for(var k in q)u+=q[k];return u}
+function menu(){
+  var h='';
+  for(var t=1;t<=tier;t++){
+    h+='<div class="mt">'+NM[t]+' items'+(t<tier?' (included)':'')+'</div>';
+    M.forEach(function(m,i){if(m[0]!==t)return;
+      h+='<div class="row"><span class="sym">'+m[1]+'</span><div class="nm"><span class="cat" style="display:block;font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--green)">'+m[2]+'</span>'+m[3]+'</div><div class="qty"><button data-i="'+i+'" data-d="-1" aria-label="Remove one">−</button><input type="number" min="0" data-i="'+i+'" value="'+(q[i]||0)+'" aria-label="Quantity"><button data-i="'+i+'" data-d="1" aria-label="Add one">+</button></div></div>';
+    });
+  }
+  $('menuList').innerHTML=h;
+}
+var OR=[34.027,-118.404];
+var C=[['Alhambra',34.0953,-118.127,0.11],['Anaheim',33.8366,-117.9143],['Beverly Hills',34.0736,-118.4004],['Brentwood',34.0522,-118.4737],['Burbank',34.1808,-118.309,0.11],['Compton',33.8958,-118.2201,0.1125],['Costa Mesa',33.6411,-117.9187],['Culver City',34.0211,-118.3965,0.1125],['Downey',33.9401,-118.1332],['El Segundo',33.9192,-118.4165],['Encino',34.1592,-118.5011],['Fullerton',33.8704,-117.9243],['Glendale',34.1425,-118.2551],['Hollywood',34.0928,-118.3287],['Huntington Beach',33.6603,-117.9992],['Inglewood',33.9617,-118.3531],['Irvine',33.6846,-117.8265],['Koreatown',34.0577,-118.3004],['Long Beach',33.7701,-118.1937,0.11],['Los Angeles (Downtown)',34.0522,-118.2437],['Malibu',34.0259,-118.7798],['Manhattan Beach',33.8847,-118.4109],['Marina del Rey',33.9803,-118.4517],['Mar Vista',34.0036,-118.4301],['Mid-City',34.045,-118.35],['Newport Beach',33.6189,-117.9298],['Orange',33.7879,-117.8531],['Palms (Los Angeles)',34.027,-118.404],['Pasadena',34.1478,-118.1445],['Pomona',34.0551,-117.75],['Redondo Beach',33.8492,-118.3884],['Riverside',33.9533,-117.3962],['Santa Ana',33.7455,-117.8677],['Santa Clarita',34.3917,-118.5426],['Santa Monica',34.0195,-118.4912,0.1125],['Sherman Oaks',34.1511,-118.4492],['Thousand Oaks',34.1706,-118.8376],['Torrance',33.8358,-118.3406,0.1075],['Venice',33.985,-118.4695],['West Covina',34.0686,-117.939],['West Hollywood',34.09,-118.3617],['West LA',34.045,-118.447],['Westchester',33.956,-118.396],['Westwood',34.0635,-118.4455],['Whittier',33.9792,-118.0328],['Woodland Hills',34.1683,-118.6059]];
+(function(){var s=$('city');C.forEach(function(c,i){var o=document.createElement('option');o.value=i;o.textContent=c[0];s.appendChild(o);});var o=document.createElement('option');o.value='other';o.textContent='Other city (enter miles)';s.appendChild(o);})();
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function cityName(){var v=$('city').value;return v==='other'?'Other':(v!==''?C[v][0]:'');}
+function miles(){var v=$('city').value;if(v==='')return 0;if(v==='other')return Math.max(0,Math.round((+$('milesIn').value||0)*10)/10);var c=C[v],r=Math.PI/180,dl=(c[1]-OR[0])*r,dn=(c[2]-OR[1])*r,a=Math.sin(dl/2)*Math.sin(dl/2)+Math.cos(OR[0]*r)*Math.cos(c[1]*r)*Math.sin(dn/2)*Math.sin(dn/2);return Math.round(3959*2*Math.asin(Math.sqrt(a))*1.3*10)/10;}
+function taxRate(){var v=$('city').value;return(v!==''&&v!=='other'&&C[v][3])?C[v][3]:0.1025;}
+function addrOk(){return $('addr').value.trim()!==''&&$('city').value!==''&&($('city').value!=='other'||+$('milesIn').value>0);}
+function calc(){
+  var u=units(),sub=u*R[tier],fee=u?FEE[tier]:0,mi=miles(),mf=u?Math.round(mi*2.99*100)/100:0,add=[];
+  if(tier<3&&$('uten').checked){add.push(['Utensil & napkin bundle',u*0.5]);}
+  if(tier==2&&$('rack').checked)add.push(['Extra hot-holding rack',15]);
+  if(tier==3){var a=Math.max(0,+$('att').value||0),h=Math.max(2,+$('hrs').value||2);if(a)add.push(['Staffed service',a*h*40]);}
+  var at=0;add.forEach(function(x){at+=x[1]});
+  var pre=sub+fee+mf+at,tax=Math.round(pre*taxRate()*100)/100,total=pre+tax;
+  return {u:u,sub:sub,fee:fee,mi:mi,mf:mf,add:add,pre:pre,tax:tax,total:total,dep:total/2};
+}
+function itemLines(){var h='';M.forEach(function(m,i){if(q[i])h+='<div class="ln"><span>'+m[1]+' '+m[3]+'</span><b>× '+q[i]+'</b></div>';});return h;}
+function totalsHtml(c){
+  var h='';
+  if(c.u)h+='<div class="ln"><span>Delivery to your address</span><b>'+f(c.fee+c.mf)+'</b></div>';
+  c.add.forEach(function(x){h+='<div class="ln"><span>'+x[0]+'</span><b>'+f(x[1])+'</b></div>';});
+  h+='<div class="ln"><span>Estimated sales tax</span><b>'+f(c.tax)+'</b></div>';
+  h+='<div class="ln big"><span>Estimated total (incl. tax)</span><b>'+f(c.total)+'</b></div>';
+  h+='<div class="ln"><span>Deposit to lock date (50%)</span><b>'+f(c.dep)+'</b></div>';
+  h+='<div class="ln"><span>Balance due '+DUE[tier]+'</span><b>'+f(c.total-c.dep)+'</b></div>';
+  return h;
+}
+function draw(){
+  $('milesBox').hidden=$('city').value!=='other';
+  var mi0=miles();
+  $('milesOut').innerHTML=$('city').value===''?'Select your city to estimate mileage from Palms, CA city center.':'Delivery to this address: <b>'+f(FEE[tier]+Math.round(mi0*2.99*100)/100)+'</b>. Estimate only; final cost is confirmed by Choice Foods.';
+  
+  var c=calc(),lines=itemLines();
+  $('lines').innerHTML=lines||'<p class="empty">Your cart is empty. Add items from the menu.</p>';
+  $('totals').innerHTML=c.u?totalsHtml(c):'';
+  var w='';
+  if(c.u&&c.u<MIN[tier])w='Business: '+NM[tier]+' has a '+MIN[tier]+'-unit minimum. Add '+(MIN[tier]-c.u)+' more unit'+(MIN[tier]-c.u>1?'s':'')+' to continue.';
+  else if(tier==1&&c.u>=50)w='Your order is 50+ units, which fits Tier 2 pricing ($5.22/unit). Switch to Tier 2 above to save.';
+  else if(tier==2&&c.u>=100)w='Your order is 100+ units, which fits Business Tier pricing ($4.95/unit). Switch tiers above to save.';
+  w=w.replace('Business: ','');
+  $('warn').innerHTML=w?'<div class="note">'+w+'</div>':'';
+  var low=[];M.forEach(function(m,i){if(q[i]&&q[i]<25)low.push(m[3]+' ('+q[i]+')');});
+  if(low.length)$('warn').innerHTML+='<div class="note">Each item requires a minimum of 25 units and can’t be interchanged. Add more of: '+low.join('; ')+'</div>';
+  if(c.u&&!low.length&&c.u>=MIN[tier]&&!addrOk())$('warn').innerHTML+='<div class="note">Enter your delivery address and city to continue.</div>';
+  $('review').disabled=!(c.u&&c.u>=MIN[tier]&&!low.length&&addrOk());
+  last=c;
+}
+function setTier(t){
+  tier=t;
+  for(var k in q){if(M[k][0]>t)delete q[k];}
+  document.querySelectorAll('#tierPick button').forEach(function(b){b.classList.toggle('on',+b.dataset.t===t)});
+  $('utenBox').hidden=t==3;$('rackBox').hidden=t!=2;$('staffBox').hidden=t!=3;
+  menu();draw();
+}
+$('tierPick').addEventListener('click',function(e){var b=e.target.closest('button');if(b)setTier(+b.dataset.t);});
+$('menuList').addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  var i=b.dataset.i,cur=q[i]||0,v=b.dataset.d>0?(cur<25?25:cur+1):(cur<=25?0:cur-1);
+  if(v)q[i]=v;else delete q[i];
+  b.parentNode.querySelector('input').value=v;draw();
+});
+$('menuList').addEventListener('change',function(e){
+  var inp=e.target;if(inp.tagName!=='INPUT')return;
+  var v=Math.max(0,Math.floor(+inp.value||0));inp.value=v;
+  if(v)q[inp.dataset.i]=v;else delete q[inp.dataset.i];draw();
+});
+
+['uten','rack','att','hrs','addr','city','milesIn'].forEach(function(id){$(id).addEventListener('input',draw);});
+function mail(){
+  var c=last,t=[];
+  t.push('Order request: '+NM[tier]);t.push('');
+  M.forEach(function(m,i){if(q[i])t.push('- '+m[3]+' x '+q[i]);});
+  t.push('');t.push('Delivery: '+f(c.fee+c.mf));
+  c.add.forEach(function(x){t.push(x[0]+': '+f(x[1]));});
+  t.push('Estimated sales tax: '+f(c.tax));t.push('Estimated total (incl. tax): '+f(c.total));t.push('50% deposit: '+f(c.dep));
+  t.push('');t.push('Delivery address: '+$('addr').value+', '+cityName()+' (approx. '+c.mi+' mi one-way from Palms, CA)');t.push('Name: '+$('cn').value);t.push('Phone: '+$('cp').value);t.push('Email: '+$('ce').value);
+  t.push('Event date: '+$('cd').value);t.push('Notes: '+$('cnote').value);
+  $('send').href='mailto:bao.bay@outlook.com?subject='+encodeURIComponent('Catering Order Request: '+NM[tier])+'&body='+encodeURIComponent(t.join('\n'));
+}
+$('review').addEventListener('click',function(){
+  var c=last;
+  $('mbody').innerHTML='<div class="mt" style="margin-top:0">'+NM[tier]+' · '+c.u+' units</div>'+itemLines()+'<div style="margin-top:10px">'+totalsHtml(c)+'</div><div class="note"><b>Delivery to:</b> '+esc($('addr').value)+', '+cityName()+'</div><div class="note"><b>Booking terms:</b> '+DEP[tier]+'; balance due '+DUE[tier]+'.</div>';
+  mail();$('modal').hidden=false;
+});
+function close(){$('modal').hidden=true;}
+$('mx').addEventListener('click',close);
+$('modal').addEventListener('click',function(e){if(e.target===this)close();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+['cn','cp','ce','cd','cnote'].forEach(function(id){$(id).addEventListener('input',mail);});
+setTier(1);
+})();
+</script>
+</body>
+</html>
